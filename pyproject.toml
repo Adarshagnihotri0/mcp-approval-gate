@@ -10,7 +10,7 @@ readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.10"
-authors = [{name = "Vibhav Trivedi"}]
+authors = [{name = "Adarsh Agnihotri"}]
 keywords = ["mcp", "model-context-protocol", "claude", "approval", "telegram", "security", "proxy"]
 classifiers = [
     "Development Status :: 4 - Beta",
@@ -31,7 +31,7 @@ classifiers = [
 dependencies = []
 
 [project.optional-dependencies]
-dev = ["mypy>=1.10", "build", "twine"]
+dev = ["mypy>=1.10", "ruff>=0.6", "build", "twine"]
 
 [project.scripts]
 mcp-approval-gate = "mcp_approval_gate.main:main"
@@ -58,3 +58,21 @@ warn_unused_ignores = true
 show_error_codes = true
 pretty = false
 files = ["src/mcp_approval_gate"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "UP", "I", "S", "SIM"]
+ignore = [
+    "E501",    # long user-facing strings and HTML templates; formatting is not enforced by line length
+    "SIM105",  # explicit try/except/pass reads clearer than contextlib.suppress in shutdown paths
+    "S603",    # subprocess calls take fixed argv lists from trusted config, never a shell string
+    "S607",    # launching `claude`/`osascript` from PATH is intended
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S103", "S105", "S106", "S107", "S108", "S310", "S311", "E402", "SIM117"]
+"src/mcp_approval_gate/telegram_launcher.py" = ["S606"]  # execs the user's own terminal app

@@ -24,9 +24,10 @@ import os
 import shutil
 import sys
 import time
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Mapping
+from typing import Any
 
 GATE_MODULE = ["-m", "mcp_approval_gate"]
 

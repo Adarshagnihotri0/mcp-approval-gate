@@ -3,6 +3,7 @@
 ```bash
 python -m unittest discover -s tests -v    # 129 tests, ~25 s, no network or accounts needed
 mypy                                        # strict type checking (configured in pyproject.toml)
+ruff check src tests                        # lint, including bandit-style security rules
 ```
 
 Telegram is replaced by an in-memory fake Bot API, so taps, edits and failures can be driven deterministically. MCP servers in tests are **real subprocesses** (`mcp_approval_gate.examples.notes_server`), so "blocked requests never reach the server" is checked by looking at the filesystem, not by mocks.
@@ -20,7 +21,7 @@ Telegram is replaced by an in-memory fake Bot API, so taps, edits and failures c
 | `test_telegram_launcher.py` | Credentials loaded from private files only; token never on the command line; exec uses the installed module |
 | `test_notes_server.py`, `test_html_files.py` | The example MCP servers: path confinement, symlink refusal, atomic writes, protocol responses |
 
-CI runs the suite on macOS and Ubuntu with Python 3.10–3.13, runs `mypy --strict`, builds the wheel, installs it into a clean virtual environment, smoke-tests the CLI and runs `install.sh`.
+CI runs the suite on macOS and Ubuntu with Python 3.10–3.13, runs `ruff` and `mypy --strict`, builds the wheel, installs it into a clean virtual environment, smoke-tests the CLI and runs `install.sh`.
 
 ## Manual acceptance checklist (real Claude Desktop + phone)
 

@@ -6,8 +6,9 @@ import heapq
 import os
 import pathlib
 import stat
+from collections.abc import Iterator
 from contextlib import contextmanager
-from typing import Any, Iterator
+from typing import Any
 
 MAX_HTML = 256 * 1024
 MAX_RESULTS = 20

@@ -12,8 +12,9 @@ import json
 import logging
 import math
 import threading
+from collections.abc import Callable
 from dataclasses import dataclass, field
-from typing import Any, Callable, Dict, List, Optional, Tuple, Union
+from typing import Any
 
 from .activity import ActivityStore
 
@@ -25,9 +26,9 @@ CONTROL_METHODS = frozenset({
 })
 LOG = logging.getLogger(__name__)
 
-JSONObject = Dict[str, Any]
+JSONObject = dict[str, Any]
 #: What the gate returns for each direction: nothing, one message, or a list (batch denials).
-Shaped = Optional[Union[JSONObject, List[JSONObject]]]
+Shaped = JSONObject | list[JSONObject] | None
 
 
 @dataclass(frozen=True)
@@ -132,7 +133,7 @@ class ApprovalGate:
         return True
 
     def evaluate(self, message: object, server: str,
-                 cancelled: threading.Event | None = None) -> Tuple[Any, Shaped]:
+                 cancelled: threading.Event | None = None) -> tuple[Any, Shaped]:
         """Return (forwarded message, local denial); never forward batches."""
         if isinstance(message, list):
             denials = [error_response(item["id"] if valid_request_id(item["id"]) else None,

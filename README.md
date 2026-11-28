@@ -287,6 +287,7 @@ The proxy listens on `127.0.0.1:8765` only. Put an authenticated HTTPS gateway i
 ```bash
 python -m unittest discover -s tests -v   # 129 tests, ~25 s, no network or accounts needed
 mypy                                       # strict type checking
+ruff check src tests                       # lint, including security rules
 ```
 
 Telegram is replaced by an in-memory fake, so taps, edits and outages are deterministic. **MCP servers in the tests are real subprocesses**, so "blocked requests never reach the server" is checked on the filesystem, not with mocks.
@@ -302,7 +303,7 @@ Telegram is replaced by an in-memory fake, so taps, edits and outages are determ
 | `test_telegram_launcher.py` | 7 | Credentials only from private files; token never on a command line |
 | `test_notes_server.py`, `test_html_files.py` | 8 | The example MCP servers: path confinement, symlinks, atomic writes |
 
-**CI** runs everything on macOS and Ubuntu × Python 3.10–3.13, runs `mypy --strict`, builds the wheel, installs it into a clean environment, smoke-tests the CLI and runs `install.sh`. Tagging `vX.Y.Z` publishes to PyPI and GitHub Releases.
+**CI** runs everything on macOS and Ubuntu × Python 3.10–3.13, runs `ruff` and `mypy --strict`, builds the wheel, installs it into a clean environment, smoke-tests the CLI and runs `install.sh`. Tagging `vX.Y.Z` publishes to PyPI and GitHub Releases.
 
 A 17-step **manual acceptance checklist** for real Claude Desktop and a real phone (useful before a release or a demo recording) is in **[docs/TESTING.md](docs/TESTING.md)**.
 
@@ -374,6 +375,7 @@ python -m venv .venv && . .venv/bin/activate
 pip install -e ".[dev]"
 python -m unittest discover -s tests -v
 mypy
+ruff check src tests
 python -m mcp_approval_gate.demo     # scripted Allow/Block run with the local popup and the real notes server
 ```
 
@@ -413,6 +415,8 @@ Contributions: see [CONTRIBUTING.md](CONTRIBUTING.md). The rules are short: fail
 | [docs/TESTING.md](docs/TESTING.md) | Test map and the manual acceptance checklist |
 | [docs/CONFIGURATION.md](docs/CONFIGURATION.md) | Every command, flag, variable and file |
 | [docs/CLAUDE_WEB.md](docs/CLAUDE_WEB.md) | Guarding a Claude Web custom connector |
+| [docs/ONBOARDING.md](docs/ONBOARDING.md) | Step-by-step first-time setup with diagrams |
+| [docs/QUICK_REFERENCE.md](docs/QUICK_REFERENCE.md) | One-page command cheat sheet |
 | [CHANGELOG.md](CHANGELOG.md) | Release history |
 
 Licensed under the [MIT License](LICENSE).

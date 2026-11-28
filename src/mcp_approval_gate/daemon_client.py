@@ -122,7 +122,7 @@ class DaemonApprover:
                     return False
                 try:
                     chunk = conn.recv(65536)
-                except socket.timeout:
+                except TimeoutError:
                     continue
                 if not chunk:
                     return False

@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+- `ruff` (pycodestyle, pyflakes, bugbear, pyupgrade, isort, bandit-style security rules) added to the dev tools and CI.
+- Runtime invariants in `stdio_proxy` and the demo self-check raise explicit errors instead of `assert`, so `python -O` cannot strip them.
+- Onboarding guide and quick reference moved under `docs/`; installer URLs point at the real repository.
+
 ## 2.0.0 — 2026-11-20
 
 ### Security

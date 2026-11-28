@@ -14,16 +14,14 @@ import threading
 import time
 import tkinter as tk
 from tkinter import scrolledtext
-from typing import Tuple
 
 from .gate import Request, compact_request
-
 
 MAX_PREVIEW_CHARS = 16000
 MAX_LABEL_CHARS = 256
 
-Labels = Tuple[str, str, str, str]          # server, method, tool, request id (JSON-quoted)
-Preview = Tuple[Labels, str]                # labels and pretty-printed parameters
+Labels = tuple[str, str, str, str]          # server, method, tool, request id (JSON-quoted)
+Preview = tuple[Labels, str]                # labels and pretty-printed parameters
 
 
 def action_description(method: str, tool_label: str) -> str:

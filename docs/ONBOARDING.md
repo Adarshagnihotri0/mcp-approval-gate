@@ -34,7 +34,7 @@ MCP Approval Gate is a security proxy that intercepts every MCP (Model Context P
 
 ```bash
 # From PyPI (recommended)
-curl -fsSL https://raw.githubusercontent.com/OWNER/mcp-approval-gate/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Adarshagnihotri0/mcp-approval-gate/main/install.sh | bash
 
 # Or from local clone
 ./install.sh

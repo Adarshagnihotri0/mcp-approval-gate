@@ -6,9 +6,9 @@ from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))
+from mcp_approval_gate.main import main as proxy_main
 from mcp_approval_gate.telegram_launcher import CredentialError, load_credentials, main
 from mcp_approval_gate.telegram_session import ApprovalSession
-from mcp_approval_gate.main import main as proxy_main
 
 
 class TelegramLauncherTests(unittest.TestCase):

@@ -29,12 +29,12 @@ import socketserver
 import threading
 import time
 from dataclasses import dataclass
-from typing import Any
 from pathlib import Path
+from typing import Any
 
+from .gate import Request
 from .request_format import approval_card, outcome_line, tool_name
 from .telegram_approver import ALLOW, ALWAYS, DENY, TelegramApprover
-from .gate import Request
 
 LOG = logging.getLogger(__name__)
 MAX_LINE = 1024 * 1024

@@ -14,17 +14,17 @@ import signal
 import sqlite3
 import sys
 import threading
-from typing import TYPE_CHECKING, Any, Callable
+from collections.abc import Callable
+from typing import TYPE_CHECKING, Any
 
 from . import __version__
 from .activity import ActivityStore
-from .gate import ApprovalGate
+from .gate import ApprovalGate, Request
+from .http_proxy import BoundedHTTPServer, handler_for
+from .paths import socket_path
+from .stdio_proxy import serve as serve_stdio
 from .telegram_approver import TelegramApprover, TelegramError, pair_alert_chat, pair_private_chat
 from .telegram_session import ApprovalSession, SessionError, session_path
-from .stdio_proxy import serve as serve_stdio
-from .http_proxy import BoundedHTTPServer, handler_for
-from .gate import Request
-from .paths import socket_path
 
 if TYPE_CHECKING:
     from .popup import PopupApprover
@@ -283,11 +283,13 @@ def main(argv: list[str] | None = None) -> int:
 def run_daemon(args: argparse.Namespace) -> int:
     """Own the Telegram bot and serve approval requests on the private Unix socket."""
     import fcntl
-    from .approval_daemon import ApprovalDaemon, DaemonConfig, serve as serve_daemon
+
+    from .approval_daemon import ApprovalDaemon, DaemonConfig
+    from .approval_daemon import serve as serve_daemon
     from .paths import ensure_private_dir, state_dir
     try:
         directory = ensure_private_dir(state_dir())
-        lock = open(directory / "daemon.lock", "a+")
+        lock = open(directory / "daemon.lock", "a+")  # noqa: SIM115 - held open for the process lifetime to keep the flock
         os.chmod(directory / "daemon.lock", 0o600)
         try:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)

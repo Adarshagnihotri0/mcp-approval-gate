@@ -14,12 +14,12 @@ import logging
 import select
 import socket
 import threading
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from email.message import Message
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any
 from urllib.parse import urlsplit
 
-from .gate import ApprovalGate, MAX_BODY, decode_message, error_response
+from .gate import MAX_BODY, ApprovalGate, decode_message, error_response
 
 LOG = logging.getLogger(__name__)
 HOP_HEADERS = {"connection", "proxy-connection", "transfer-encoding", "content-length", "host",

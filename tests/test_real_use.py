@@ -7,15 +7,15 @@ import queue
 import sys
 import tempfile
 import threading
-import time
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from urllib.request import Request as HttpRequest, urlopen
+from urllib.request import Request as HttpRequest
+from urllib.request import urlopen
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))
 from mcp_approval_gate.examples.notes_server import call_tool
-from mcp_approval_gate.gate import ApprovalGate, DENIED
+from mcp_approval_gate.gate import DENIED, ApprovalGate
 from mcp_approval_gate.http_proxy import handler_for
 from mcp_approval_gate.stdio_proxy import serve
 
@@ -218,7 +218,7 @@ class RealUseTests(unittest.TestCase):
 
             upstream = ThreadingHTTPServer(("127.0.0.1", 0), NotesHTTP)
             proxy = ThreadingHTTPServer(("127.0.0.1", 0), handler_for(
-                "http://127.0.0.1:%d/mcp" % upstream.server_port,
+                f"http://127.0.0.1:{upstream.server_port}/mcp",
                 ApprovalGate(lambda request: request.request_id == 1), "test-token"))
             for server in (upstream, proxy):
                 threading.Thread(target=server.serve_forever, daemon=True).start()
@@ -227,7 +227,7 @@ class RealUseTests(unittest.TestCase):
                     message = {"jsonrpc": "2.0", "id": request_id, "method": "tools/call",
                                "params": {"name": "notes_write", "arguments": {
                                    "name": name, "text": "Saved over HTTP"}}}
-                    request = HttpRequest("http://127.0.0.1:%d/mcp" % proxy.server_port,
+                    request = HttpRequest(f"http://127.0.0.1:{proxy.server_port}/mcp",
                                           json.dumps(message).encode(),
                                           {"Authorization": "Bearer test-token", "Content-Type": "application/json"})
                     return json.load(urlopen(request, timeout=5))

@@ -16,10 +16,11 @@ import queue
 import subprocess
 import sys
 import threading
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
-from typing import IO, Any, Callable, Optional, Protocol
+from typing import IO, Protocol
 
-from .gate import ApprovalGate, MAX_BODY, decode_message, error_response, valid_request_id
+from .gate import MAX_BODY, ApprovalGate, decode_message, error_response, valid_request_id
 
 LOG = logging.getLogger(__name__)
 
@@ -46,7 +47,8 @@ def serve(command: list[str], gate: ApprovalGate, server: str,
         child_env.pop(name, None)
     child = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                              stderr=None, bufsize=0, env=child_env)
-    assert child.stdin is not None and child.stdout is not None  # both are PIPEs
+    if child.stdin is None or child.stdout is None:  # cannot happen with PIPE; checked so -O can't strip it
+        raise RuntimeError("upstream MCP server started without stdio pipes")
     child_in: IO[bytes] = child.stdin
     child_out: IO[bytes] = child.stdout
     write_child = threading.Lock()
@@ -168,7 +170,7 @@ def serve(command: list[str], gate: ApprovalGate, server: str,
                     send_client(error_response(request_id, "MCP server terminated before responding"))
                 outstanding.clear()
 
-    inbound: queue.Queue[Optional[bytes]] = queue.Queue(maxsize=64)
+    inbound: queue.Queue[bytes | None] = queue.Queue(maxsize=64)
     work_slots = threading.BoundedSemaphore(32)
 
     def read_client() -> None:

@@ -5,9 +5,9 @@ from __future__ import annotations
 import json
 import os
 import stat
+import sys
 import tempfile
 import time
-import sys
 from pathlib import Path
 
 SESSION_SECONDS = 24 * 60 * 60

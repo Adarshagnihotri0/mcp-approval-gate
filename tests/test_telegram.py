@@ -4,8 +4,8 @@ import sys
 import threading
 import time
 import unittest
-from tempfile import TemporaryDirectory
 from concurrent.futures import ThreadPoolExecutor
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))
@@ -13,7 +13,7 @@ from mcp_approval_gate.activity import ActivityStore
 from mcp_approval_gate.gate import ApprovalGate, Request
 from mcp_approval_gate.main import main
 from mcp_approval_gate.telegram_approver import TelegramApprover, TelegramError, pair_alert_chat, pair_private_chat
-from mcp_approval_gate.telegram_session import ApprovalSession, SESSION_SECONDS
+from mcp_approval_gate.telegram_session import SESSION_SECONDS, ApprovalSession
 
 
 class FakeAPI:

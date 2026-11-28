@@ -18,7 +18,8 @@ from pathlib import Path
 from typing import Any
 
 from . import desktop_config
-from .daemon_client import DaemonUnavailable, call as daemon_call
+from .daemon_client import DaemonUnavailable
+from .daemon_client import call as daemon_call
 from .paths import ensure_private_dir, state_dir, write_private_file
 from .telegram_approver import BotAPI, TelegramError, pair_private_chat
 from .telegram_session import ApprovalSession, SessionError

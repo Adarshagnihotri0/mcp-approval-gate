@@ -12,9 +12,11 @@ import queue
 import secrets
 import threading
 import time
+from collections.abc import Callable
 from dataclasses import dataclass, field
-from typing import Any, Callable
-from urllib.request import HTTPRedirectHandler, Request as HttpRequest, build_opener
+from typing import Any
+from urllib.request import HTTPRedirectHandler, build_opener
+from urllib.request import Request as HttpRequest
 
 from .activity import ActivityStore
 from .gate import Request

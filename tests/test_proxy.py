@@ -4,15 +4,16 @@ import pathlib
 import queue
 import sys
 import tempfile
-from unittest.mock import patch
 import threading
 import unittest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from urllib.request import Request as HttpRequest, urlopen
+from unittest.mock import patch
+from urllib.request import Request as HttpRequest
+from urllib.request import urlopen
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))
-from mcp_approval_gate.activity import ActivityStore, MAX_EVENTS
-from mcp_approval_gate.gate import ApprovalGate, CONTROL_METHODS, DENIED, Request, decode_message
+from mcp_approval_gate.activity import MAX_EVENTS, ActivityStore
+from mcp_approval_gate.gate import CONTROL_METHODS, DENIED, ApprovalGate, Request, decode_message
 from mcp_approval_gate.http_proxy import BoundedHTTPServer, handler_for
 from mcp_approval_gate.stdio_proxy import serve as serve_stdio
 
@@ -113,7 +114,7 @@ class GateTests(unittest.TestCase):
                 "name": "notes_write", "arguments": {"text": "secret body"}}}, "notes")
             self.assertEqual([entry[1] for entry in store.recent()], ["blocked", "auto_forwarded"])
             self.assertEqual(store.recent()[0][3], "notes_write")
-            for i in range(MAX_EVENTS + 2):
+            for _ in range(MAX_EVENTS + 2):
                 store.record("notes", "ping", None, "auto_forwarded")
             self.assertEqual(len(store.recent(200)), 100)
             self.assertEqual(store.db.execute("SELECT COUNT(*) FROM activity").fetchone()[0], MAX_EVENTS)
@@ -480,8 +481,8 @@ class HttpTests(unittest.TestCase):
             proxy.server_close()
 
     def test_incomplete_body_cannot_be_approved_or_forwarded(self):
-        import socket
         import http.client
+        import socket
         decisions = []
         proxy = ThreadingHTTPServer(("127.0.0.1", 0), handler_for(
             "http://127.0.0.1:1/mcp", ApprovalGate(lambda request: decisions.append(request) or True),
@@ -527,8 +528,8 @@ class HttpTests(unittest.TestCase):
             proxy.server_close()
 
     def test_ambiguous_or_invalid_headers_cannot_reach_approval(self):
-        import socket
         import http.client
+        import socket
         decisions = []
         proxy = ThreadingHTTPServer(("127.0.0.1", 0), handler_for(
             "http://127.0.0.1:1/mcp", ApprovalGate(lambda request: decisions.append(request) or True),

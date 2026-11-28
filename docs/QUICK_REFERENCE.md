@@ -2,7 +2,7 @@
 
 ## Installation
 ```bash
-curl -fsSL https://raw.githubusercontent.com/OWNER/mcp-approval-gate/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Adarshagnihotri0/mcp-approval-gate/main/install.sh | bash
 export PATH="$HOME/.local/bin:$PATH"
 ```
 

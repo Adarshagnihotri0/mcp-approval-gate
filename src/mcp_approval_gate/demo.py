@@ -31,9 +31,8 @@ def main() -> int:
         index = 0
 
         def readline(self, _limit: int, /) -> bytes:
-            if self.index == 1:
-                if not first_done.wait(15):
-                    raise TimeoutError("first demo approval timed out")
+            if self.index == 1 and not first_done.wait(15):
+                raise TimeoutError("first demo approval timed out")
             if self.index == len(commands):
                 return b""
             item = commands[self.index]
@@ -85,11 +84,19 @@ def main() -> int:
     approver.root.after(500, drive)
     approver.run()
     replies = [json.loads(line) for line in output_stream.getvalue().splitlines()]
-    assert len(replies) == 2, replies
-    assert next(item for item in replies if item["id"] == 1)["result"]["content"][0]["text"] == "Note saved"
-    assert next(item for item in replies if item["id"] == 2)["error"]["code"] == -32001
-    assert (directory / "approved.txt").read_text() == "Saved by the real MCP server"
-    assert not (directory / "blocked.txt").exists()
+    checks = {
+        "two replies": len(replies) == 2,
+        "approved call saved its note": any(
+            item.get("id") == 1 and item.get("result", {}).get("content", [{}])[0].get("text") == "Note saved"
+            for item in replies),
+        "blocked call was refused": any(
+            item.get("id") == 2 and item.get("error", {}).get("code") == -32001 for item in replies),
+        "approved file written": (directory / "approved.txt").read_text() == "Saved by the real MCP server",
+        "blocked file not written": not (directory / "blocked.txt").exists(),
+    }
+    failed = [name for name, ok in checks.items() if not ok]
+    if failed:
+        raise RuntimeError(f"demo self-check failed: {', '.join(failed)}; replies={replies}")
     temporary.cleanup()
     print("PASS: approved note saved; blocked note absent; denial returned -32001")
     return 0

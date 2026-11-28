@@ -10,7 +10,7 @@ import unittest
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))
 from mcp_approval_gate.examples.html_files import call_tool
 from mcp_approval_gate.examples.notes_server import process
-from mcp_approval_gate.gate import ApprovalGate, DENIED
+from mcp_approval_gate.gate import DENIED, ApprovalGate
 from mcp_approval_gate.stdio_proxy import serve
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]

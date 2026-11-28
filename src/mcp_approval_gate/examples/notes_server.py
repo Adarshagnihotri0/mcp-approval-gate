@@ -10,13 +10,16 @@ import re
 import secrets
 import stat
 import sys
+from collections.abc import Iterator
 from contextlib import contextmanager
-from typing import Any, Iterator
+from typing import Any
 
 try:
-    from .html_files import TOOLS as HTML_TOOLS, call_tool as call_html_tool
+    from .html_files import TOOLS as HTML_TOOLS
+    from .html_files import call_tool as call_html_tool
 except ImportError:
-    from html_files import TOOLS as HTML_TOOLS, call_tool as call_html_tool  # type: ignore[import-not-found,no-redef]  # run as a script
+    from html_files import TOOLS as HTML_TOOLS  # type: ignore[import-not-found,no-redef]  # run as a script
+    from html_files import call_tool as call_html_tool  # type: ignore[no-redef]
 
 MAX_NOTE = 256 * 1024
 NAME = re.compile(r"[A-Za-z0-9_-]{1,64}\Z")

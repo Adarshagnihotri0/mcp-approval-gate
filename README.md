@@ -6,7 +6,7 @@
   <a href="https://github.com/Adarshagnihotri0/mcp-approval-gate/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Adarshagnihotri0/mcp-approval-gate/actions/workflows/ci.yml/badge.svg"></a>
   <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-3776ab">
   <img alt="mypy strict" src="https://img.shields.io/badge/mypy-strict-1f5082">
-  <img alt="129 tests" src="https://img.shields.io/badge/tests-129-1a7f37">
+  <img alt="130 tests" src="https://img.shields.io/badge/tests-130-1a7f37">
   <img alt="zero runtime dependencies" src="https://img.shields.io/badge/runtime%20deps-0-1a7f37">
   <img alt="MIT license" src="https://img.shields.io/badge/license-MIT-59636e">
 </p>
@@ -28,7 +28,7 @@ MCP Approval Gate is a **checkpoint you control**:
 - 🙈 **Secrets stay home.** API keys, passwords, tokens and credentials in URLs are redacted before anything is sent.
 - 🧱 **Fail closed.** No answer, Telegram down, gate stopped, request cancelled: the answer is always *no*.
 - ⚡ **Parallel and cancellable.** Many requests wait independently; if Claude gives up, the card is withdrawn and a late tap does nothing.
-- 🪶 **Zero runtime dependencies.** Python standard library, `mypy --strict`, 129 tests.
+- 🪶 **Zero runtime dependencies.** Python standard library, `mypy --strict`, 130 tests.
 
 </td>
 <td width="44%" valign="top" align="center">
@@ -285,7 +285,7 @@ The proxy listens on `127.0.0.1:8765` only. Put an authenticated HTTPS gateway i
 ## Testing
 
 ```bash
-python -m unittest discover -s tests -v   # 129 tests, ~25 s, no network or accounts needed
+python -m unittest discover -s tests -v   # 130 tests, ~25 s, no network or accounts needed
 mypy                                       # strict type checking
 ruff check src tests                       # lint, including security rules
 ```
@@ -398,7 +398,7 @@ src/mcp_approval_gate/
   cli_admin.py         quickstart, setup, test, renew, status, uninstall
   main.py              command-line entry point
   activity.py, paths.py, examples/
-tests/                 129 tests (see Testing)
+tests/                 130 tests (see Testing)
 docs/                  architecture, approach, security, testing, configuration, Claude Web
 assets/                diagrams used in this README
 ```
